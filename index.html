@@ -307,7 +307,7 @@ try{localStorage.setItem("rosa-img-"+k,url)}catch(e){$("status").textContent="La
 r.readAsDataURL(f);
 };
 });
-[["banner","portada.jpg"],["art","lado.jpg"],["foot","abajo.jpg"]].forEach(([k,f])=>{if(!$(k+"Img").hidden)return;const im=new Image();im.onload=()=>{if($(k+"Img").hidden)showImg(k,f)};im.src=f});
+[["banner","portadaa.jpg"],["art","lado.webp"],["foot","abajito.jpg"]].forEach(([k,f])=>{if(!$(k+"Img").hidden)return;const im=new Image();im.onload=()=>{if($(k+"Img").hidden)showImg(k,f)};im.src=f});
 window.addEventListener("resize",lineChart);
 calendar();tick();setInterval(tick,1000);load();
 </script>
