@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mi agenda</title>
+<title>Agenda de Allison</title>
 <meta name="robots" content="noindex">
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#000;--card:#111014;--line:#33222c;--fg:#fbeaf2;--mute:#b794a6;--blue:#f06aa8;--soft:#ff9cc8;--track:#2a2228}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -25,6 +25,7 @@ div.ph.wide{height:clamp(160px,16vw,260px)}
 .setup button,.tb{border:1px solid var(--blue);color:var(--soft);border-radius:10px;padding:8px 14px}
 .day li span{padding:3px 0}
 .cal .today{color:#16080f}
+.mood{text-align:center;margin:10px 0 0;color:var(--soft);font-weight:600}
 .aside img,.banner,img.wide{filter:brightness(.86)}
 @media(max-width:1100px){.aside:has(img[hidden]){display:none}}
 </style>
@@ -58,7 +59,7 @@ div.ph.wide{height:clamp(160px,16vw,260px)}
 <div id="bannerArt" class="banner ph"></div>
 <img id="bannerImg" class="banner" alt="Portada elegida" hidden>
 <div class="shade"></div>
-<div class="title"><h1>MI AGENDA ✿</h1><p><span id="hello">Hola</span> · un día a la vez</p></div>
+<div class="title"><h1>Agenda de Allison ✿</h1><p><span id="hello">Hola</span>, Allison · tú puedes uwu ✨</p></div>
 <div class="clock" role="timer" aria-label="Reloj">
 <svg viewBox="-50 -50 100 100" aria-hidden="true">
 <circle r="47" fill="#111014" stroke="#f06aa8" stroke-width="2"/><g id="marks" stroke="#f06aa8"></g>
@@ -110,12 +111,12 @@ details{color:var(--mute);font-size:12px;margin-bottom:14px}td,th{padding:2px 12
 <div class="card"><small>Mejor día</small><b id="kBest">–</b></div>
 </div>
 <div class="row charts">
-<div class="card"><h2>Avance de hoy</h2>
+<div class="card"><h2>Tu avance de hoy ✨</h2>
 <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true">
 <circle class="arc" cx="60" cy="60" r="52" stroke="#2a2228"/><circle id="arc" class="arc" cx="60" cy="60" r="52" stroke="#f06aa8" stroke-dasharray="326.73" stroke-dashoffset="326.73"/>
-</svg><div><b id="ringPct">–</b><span id="ringSub"></span></div></div></div>
+</svg><div><b id="ringPct">–</b><span id="ringSub"></span></div></div><p class="mood" id="mood"></p></div>
 <div class="card"><h2>Cumplimiento por día (%)</h2><div class="bars" id="byDay"></div></div>
-<div class="card"><h2>Hábitos esta semana (días cumplidos)</h2><div class="habits" id="habits"></div></div>
+<div class="card"><h2>Tus hábitos uwu (días cumplidos)</h2><div class="habits" id="habits"></div></div>
 </div>
 <div class="card row"><h2 style="margin:0">Tendencia por semana (%)</h2><svg id="line" role="img" aria-label="Tendencia semanal"></svg><p class="note" id="lineNote"></p></div>
 <details><summary>Ver como tabla</summary><table><thead><tr><th>Día</th><th>Hechas</th><th>Pendientes</th></tr></thead><tbody id="tbl"></tbody></table></details>
@@ -166,8 +167,8 @@ details{color:var(--mute);font-size:12px;margin-bottom:14px}td,th{padding:2px 12
 <script>
 const $=id=>document.getElementById(id);
 const NAMES=["lunes","martes","miércoles","jueves","viernes","sábado","domingo"];
-const KEY="rosa-agenda";
-const DAILY=["Skincare","Tomar 2 L de agua","Leer 20 min","Estudiar 30 min","Estirar 10 min","Ordenar mi cuarto","Dormir temprano"];
+const KEY="rosa-allison";
+const DAILY=["Meditar","Inglés","Caminata","Organizar mi cuarto","Dormir temprano"];
 let week=NAMES.map(()=>DAILY.map(n=>[n,false])),history=[],stamp="",timer;
 const todayIndex=()=>(new Date().getDay()+6)%7;
 function el(tag,props={}){return Object.assign(document.createElement(tag),props)}
@@ -197,7 +198,7 @@ x.oninput=()=>{t[0]=x.value;save()};
 d.onclick=()=>{week[i].splice(j,1);draw(i);save()};
 li.append(c,x,d);ul.append(li);
 });
-const add=el("button",{className:"add",textContent:"+ agregar"});
+const add=el("button",{className:"add",textContent:"+ agregar ✿"});
 add.onclick=()=>{week[i].push(["",false]);draw(i);save();$("d"+i).querySelector("li:last-child input[type=text]").focus()};
 box.append(add);$("d"+i).replaceChildren(box);head(i);
 }
@@ -238,6 +239,7 @@ $("kBest").textContent=best<0?"–":NAMES[best][0].toUpperCase()+NAMES[best].sli
 $("arc").style.strokeDashoffset=326.73*(1-pct(today)/100);
 $("arc").style.opacity=today.done?1:0;
 $("ringPct").textContent=pct(today)+"%";$("ringSub").textContent=today.done+" de "+today.total+" tareas";
+$("mood").textContent=!today.done?"¡a empezar, bonita! (｡•̀ᴗ-)✧":today.done<today.total?"vas muy bien uwu ♡":"¡lo lograste! ٩(◕‿◕)۶";
 $("byDay").replaceChildren(...days.map((c,i)=>{
 const col=el("div",{className:"col"+(i===ti?" now":""),title:NAMES[i]+": "+c.done+" de "+c.total}),tube=el("div",{className:"tube"}),f=el("i");
 f.style.height=pct(c)+"%";tube.append(f);col.append(el("span",{className:"val",textContent:pct(c)}),tube,el("span",{textContent:NAMES[i].slice(0,3)}));return col;
@@ -250,7 +252,7 @@ function save(){
 stats();clearTimeout(timer);timer=setTimeout(flush,300);
 }
 function flush(){
-try{localStorage.setItem(KEY,JSON.stringify({week,history,stamp}));$("status").textContent="Guardado en este navegador"}
+try{localStorage.setItem(KEY,JSON.stringify({week,history,stamp}));$("status").textContent="Guardado uwu ✿"}
 catch(e){$("status").textContent="No se pudo guardar"}
 }
 function thisMonday(){const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
@@ -309,5 +311,6 @@ r.readAsDataURL(f);
 window.addEventListener("resize",lineChart);
 calendar();tick();setInterval(tick,1000);load();
 </script>
+<style>.title h1,h2,.day h3,.cal header span,.mood{font-family:"Dancing Script",cursive;font-weight:700;letter-spacing:0}.title h1{font-size:54px}h2{font-size:21px}.day h3{font-size:22px}.cal header span{font-size:26px}.mood{font-size:22px}</style>
 </body>
 </html>
